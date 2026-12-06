@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Now - Sahulat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap">
+    <div class="logo">booking</div>
+    <a href="providers.html" class="back">← Back</a>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="booking-box">
+
+    <span class="pill">✦ Booking Form</span>
+    <h1>Book Your Service</h1>
+    <p class="sub">Ayesha Khan - Plumbing • Rs. 1000 - 2500</p>
+
+    <!-- ERROR BOX - Jab koi field khali hoga -->
+    <div class="error-box" id="errorBox">⚠️ Please sab fields sahi se bharo!</div>
+
+    <!-- SUCCESS BOX - Jab booking ho jayegi -->
+    <div class="success-box" id="successBox">
+      ✅ <b>Booking Successful!</b><br>
+      Aapki booking confirm ho gayi hai. Provider aap se call pe confirm karega.
+      <br><br>
+      <a href="my-bookings.html">My Bookings Dekho →</a>
+    </div>
+
+    <form id="bookingForm">
+
+      <label>Your Name *</label>
+      <input type="text" id="name" placeholder="Apna naam likho">
+      <small class="error" id="nameError">⚠️ Naam likhna zaroori hai!</small>
+
+      <label>Phone Number *</label>
+      <input type="tel" id="phone" placeholder="0300-1234567">
+      <small class="error" id="phoneError">⚠️ Sahi phone number likho! (11 digits)</small>
+
+      <label>Area *</label>
+      <select id="area">
+        <option value="">Area Select Karo</option>
+        <option>Gulshan-e-Iqbal, Karachi</option>
+        <option>Gulberg, Lahore</option>
+        <option>DHA, Karachi</option>
+        <option>Model Town, Lahore</option>
+        <option>North Nazimabad, Karachi</option>
+        <option>Johar Town, Lahore</option>
+      </select>
+      <small class="error" id="areaError">⚠️ Area select karo!</small>
+
+      <label>Date *</label>
+      <input type="date" id="date">
+      <small class="error" id="dateError">⚠️ Date select karo!</small>
+
+      <label>Time Slot *</label>
+      <div class="slots">
+        <label class="slot"><input type="radio" name="slot" value="9-12"> 9am - 12pm</label>
+        <label class="slot"><input type="radio" name="slot" value="12-3"> 12pm - 3pm</label>
+        <label class="slot"><input type="radio" name="slot" value="3-6"> 3pm - 6pm</label>
+        <label class="slot"><input type="radio" name="slot" value="6-9"> 6pm - 9pm</label>
+      </div>
+      <small class="error" id="slotError">⚠️ Time slot select karo!</small>
+
+      <label>Notes (Optional)</label>
+      <textarea id="notes" rows="3" placeholder="Koi khaas baat? e.g. Tap leakage hai, 2nd floor pe..."></textarea>
+
+      <button type="submit" class="book-btn">Confirm Booking →</button>
+
+    </form>
+
+  </div>
+</section>
+
+
+<script>
+const form = document.getElementById('bookingForm');
+const errorBox = document.getElementById('errorBox');
+const successBox = document.getElementById('successBox');
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  let name = document.getElementById('name').value.trim();
+  let phone = document.getElementById('phone').value.trim();
+  let area = document.getElementById('area').value;
+  let date = document.getElementById('date').value;
+  let slot = document.querySelector('input[name="slot"]:checked');
+
+  let isValid = true;
+
+  // Hide all errors first
+  document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+  errorBox.style.display = 'none';
+  successBox.style.display = 'none';
+
+  // NAME Validation
+  if(name === ''){
+    document.getElementById('nameError').style.display = 'block';
+    isValid = false;
+  }
+
+  // PHONE Validation - 11 digits
+  if(phone.length < 11){
+    document.getElementById('phoneError').style.display = 'block';
+    isValid = false;
+  }
+
+  // AREA Validation
+  if(area === ''){
+    document.getElementById('areaError').style.display = 'block';
+    isValid = false;
+  }
+
+  // DATE Validation
+  if(date === ''){
+    document.getElementById('dateError').style.display = 'block';
+    isValid = false;
+  }
+
+  // SLOT Validation
+  if(!slot){
+    document.getElementById('slotError').style.display = 'block';
+    isValid = false;
+  }
+
+  // If any error - Show Error Box
+  if(!isValid){
+    errorBox.style.display = 'block';
+    return;
+  }
+
+  // SUCCESS!
+  successBox.style.display = 'block';
+  form.reset();
+  window.scrollTo(0,0);
+});
+</script>
+
+</body>
+</html>
